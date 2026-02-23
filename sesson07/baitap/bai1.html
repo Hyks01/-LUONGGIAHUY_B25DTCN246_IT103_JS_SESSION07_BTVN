@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đội bóng đá</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a, #2d6a4f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a472a;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a472a;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #2d6a4f;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2d6a4f;
+        }
+
+        .position-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .position-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0f7f4;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 400;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .position-group label:hover {
+            border-color: #2d6a4f;
+        }
+
+        .position-group input[type="radio"]:checked + span {
+            color: #1a472a;
+            font-weight: 600;
+        }
+
+        .position-group label:has(input:checked) {
+            border-color: #2d6a4f;
+            background: #d8f3dc;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #2d6a4f;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #1a472a;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        .btn-search {
+            background: #0077b6;
+            color: #fff;
+        }
+
+        .btn-search:hover {
+            background: #005f8a;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .input-row .field {
+            flex: 1;
+        }
+
+        #playerCount {
+            width: 120px;
+        }
+
+        .error {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .output-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            min-height: 80px;
+            line-height: 1.6;
+        }
+
+        .output-box .title {
+            color: #4ec9b0;
+            font-weight: bold;
+        }
+
+        .output-box .highlight {
+            color: #dcdcaa;
+        }
+
+        .output-box .info {
+            color: #9cdcfe;
+        }
+
+        #inputSection {
+            display: none;
+        }
+
+        #searchSection {
+            display: none;
+        }
+
+        .player-label {
+            font-weight: 600;
+            color: #2d6a4f;
+            font-size: 15px;
+            margin-bottom: 10px;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quản lý đội bóng đá</h1>
+        <p class="subtitle">Nhập thông tin cầu thủ và quản lý đội hình</p>
+
+        <!-- Bước 1: Nhập số lượng -->
+        <div class="section" id="stepCount">
+            <div class="section-title">Bước 1: Số lượng cầu thủ</div>
+            <div class="input-row">
+                <div class="field">
+                    <label for="playerCount">Có bao nhiêu cầu thủ cần nhập vào đội bóng?</label>
+                    <input type="number" id="playerCount" min="1" placeholder="Nhập số nguyên dương">
+                </div>
+                <button class="btn btn-primary" onclick="startInput()">Xác nhận</button>
+            </div>
+            <div class="error" id="countError"></div>
+        </div>
+
+        <!-- Bước 2: Nhập thông tin từng cầu thủ -->
+        <div class="section" id="inputSection">
+            <div class="section-title">Bước 2: Nhập thông tin cầu thủ</div>
+            <div id="currentPlayerLabel" class="player-label"></div>
+
+            <div style="margin-bottom: 12px;">
+                <label for="playerId">Mã cầu thủ (VD: P001)</label>
+                <input type="text" id="playerId" placeholder="Nhập mã cầu thủ">
+                <div class="error" id="idError"></div>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label>Vị trí</label>
+                <div class="position-group">
+                    <label><input type="radio" name="position" value="1"><span>1. Thủ môn</span></label>
+                    <label><input type="radio" name="position" value="2"><span>2. Hậu vệ</span></label>
+                    <label><input type="radio" name="position" value="3"><span>3. Tiền vệ</span></label>
+                    <label><input type="radio" name="position" value="4"><span>4. Tiền đạo</span></label>
+                </div>
+                <div class="error" id="posError"></div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="addPlayer()">Thêm cầu thủ</button>
+                <button class="btn btn-secondary" onclick="resetAll()">Làm lại</button>
+            </div>
+        </div>
+
+        <!-- Bước 3: Tìm kiếm theo vị trí -->
+        <div class="section" id="searchSection">
+            <div class="section-title">Bước 3: Tìm cầu thủ theo vị trí</div>
+            <div class="input-row">
+                <div class="field">
+                    <label>Chọn vị trí cần tìm</label>
+                    <div class="position-group">
+                        <label><input type="radio" name="searchPos" value="1"><span>1. Thủ môn</span></label>
+                        <label><input type="radio" name="searchPos" value="2"><span>2. Hậu vệ</span></label>
+                        <label><input type="radio" name="searchPos" value="3"><span>3. Tiền vệ</span></label>
+                        <label><input type="radio" name="searchPos" value="4"><span>4. Tiền đạo</span></label>
+                    </div>
+                </div>
+                <button class="btn btn-search" onclick="searchPosition()">Tìm kiếm</button>
+            </div>
+        </div>
+
+        <!-- Output -->
+        <div class="section">
+            <div class="section-title">Kết quả (Console)</div>
+            <div class="output-box" id="output">Chưa có dữ liệu...</div>
+        </div>
+    </div>
+
+    <script src="bai1.js"></script>
+</body>
+</html>

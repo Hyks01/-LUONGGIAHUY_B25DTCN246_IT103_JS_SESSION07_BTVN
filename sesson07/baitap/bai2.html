@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cập nhật thông tin cầu thủ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a, #2d6a4f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a472a;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a472a;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #2d6a4f;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2d6a4f;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #2d6a4f;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #1a472a;
+        }
+
+        .btn-search {
+            background: #0077b6;
+            color: #fff;
+        }
+
+        .btn-search:hover {
+            background: #005f8a;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .error {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .success {
+            color: #2e7d32;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .output-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            min-height: 80px;
+            line-height: 1.6;
+        }
+
+        #updateSection {
+            display: none;
+        }
+
+        .msg {
+            font-size: 14px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cập nhật thông tin cầu thủ</h1>
+        <p class="subtitle">Tìm kiếm theo mã và cập nhật tên, số áo</p>
+
+        <div class="section">
+            <div class="section-title">Tìm cầu thủ theo mã</div>
+            <div class="field">
+                <label for="inputMa">Nhập mã cầu thủ muốn cập nhật (VD: P001)</label>
+                <input type="text" id="inputMa" placeholder="Nhập mã cầu thủ">
+            </div>
+            <button class="btn btn-search" onclick="timCauThu()">Tìm kiếm</button>
+            <div class="msg" id="timMsg"></div>
+        </div>
+
+        <div class="section" id="updateSection">
+            <div class="section-title">Cập nhật thông tin</div>
+            <div class="field">
+                <label for="inputTen">Tên mới</label>
+                <input type="text" id="inputTen" placeholder="Nhập tên mới">
+                <div class="error" id="tenError"></div>
+            </div>
+            <div class="field">
+                <label for="inputSoAo">Số áo mới (1 - 99)</label>
+                <input type="number" id="inputSoAo" min="1" max="99" placeholder="Nhập số áo mới">
+                <div class="error" id="soAoError"></div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="capNhat()">Cập nhật</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Danh sách đội bóng</div>
+            <div class="output-box" id="output">Đang tải...</div>
+        </div>
+    </div>
+
+    <script src="bai2.js"></script>
+</body>
+</html>

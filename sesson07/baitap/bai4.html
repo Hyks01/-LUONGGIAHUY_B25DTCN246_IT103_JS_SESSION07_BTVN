@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đội bóng - Dữ liệu mẫu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a, #2d6a4f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a472a;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a472a;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #2d6a4f;
+        }
+
+        .output-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            min-height: 80px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quản lý đội bóng đá</h1>
+        <p class="subtitle">Xử lý dữ liệu mẫu với các function</p>
+
+        <div class="section">
+            <div class="section-title">a. printTeamRoster() - Danh sách cầu thủ</div>
+            <div class="output-box" id="outputRoster">Đang tải...</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">b. countPlayerByPosition(players) - Đếm theo vị trí</div>
+            <div class="output-box" id="outputCount">Đang tải...</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">d. hasGoalkeeper() - Kiểm tra thủ môn</div>
+            <div class="output-box" id="outputGK">Đang tải...</div>
+        </div>
+    </div>
+
+    <script src="bai4.js"></script>
+</body>
+</html>
